@@ -1,46 +1,45 @@
-
 {
   "sets": {
     "A": [
       {
         "category": "AI THREATS",
         "title": "Question 1: AI-Generated Messages",
-        "scenario": "An email from a colleague you work with daily matches their usual tone, mentions yesterday's project meeting correctly, and asks you to open a shared file. Attackers can now use AI to copy a person's writing style. What does this mean for how you judge such an email?",
+        "scenario": "An email from a colleague matches their usual writing style, mentions yesterday's project meeting and asks you to open a shared file. Attackers can use AI to imitate writing styles. What should you do?",
         "email": {
           "label": "Message under review",
           "sender": "Project Team",
           "sender_email": "colleague@fujisilvertech.com",
           "to": "you@fujisilvertech.com",
           "subject": "Updated project meeting notes",
-          "body": "Hi,\nAs discussed in yesterday's meeting, I have uploaded the revised project notes. Please open the shared file and review the changes before our next discussion.\nThanks",
+          "body": "Hi,\nAs discussed in yesterday's meeting, please review the revised project notes before our next discussion.\nThanks,\nProject Team",
           "link": "https://files-share.example/project-notes"
         },
         "options": [
-          "Only messages with spelling mistakes need checking, because AI-written text is always perfect",
-          "Messages that sound exactly like a colleague can be trusted, because AI cannot copy personal writing styles",
-          "Only messages from outside the company need checking, because AI cannot be used on internal email",
-          "A message that sounds exactly like a colleague is not proof it is really them, so check the sender address and confirm unexpected file requests another way"
+          "Check the grammar and spelling before opening the shared document",
+          "Trust the email because the writing style matches your colleague",
+          "Trust the message because it appears to come from an internal account",
+          "Verify the sender and confirm the file request through another channel"
         ],
         "correct": 3,
-        "explanation": "AI can imitate a person's tone and mention real details gathered from public posts or old emails, so a familiar style is not proof of identity. Check the sender address and confirm unexpected requests through another channel. The option about internal email is wrong because a colleague's account can itself be compromised."
+        "explanation": "AI can imitate writing styles and use real project details. Verify unexpected requests independently."
       },
       {
         "category": "PHISHING BASICS",
         "title": "Question 2: What Is Phishing?",
-        "scenario": "What is phishing?",
+        "scenario": "Which of the following best describes a phishing attack?",
         "options": [
-          "A cyberattack where criminals use a software flaw to get into a computer without any action from you",
-          "A cyberattack where criminals try thousands of password guesses until one works",
-          "A cyberattack where criminals pretend to be a trusted person or company to trick you into sharing information or clicking something harmful",
-          "A cyberattack where criminals flood a company's website with traffic until it stops working"
+          "Exploiting software vulnerabilities to gain unauthorized system access",
+          "Attempting multiple password combinations to access an account",
+          "Impersonating a trusted entity to steal information or trigger actions",
+          "Overloading a website with requests to interrupt its availability"
         ],
         "correct": 2,
-        "explanation": "Phishing works by tricking a person through impersonation. The denial-of-service option describes a different attack, the password-guessing option is brute force, and the software-flaw option is an exploit."
+        "explanation": "Phishing uses deception and impersonation to trick users into revealing information or performing harmful actions."
       },
       {
         "category": "SPOT THE GENUINE EMAIL",
         "title": "Question 3: Identify the Legitimate Payroll Email",
-        "scenario": "The two emails below look almost identical. Your company's real domain is fujisilvertech.com. Which one is legitimate?",
+        "scenario": "Your company uses fujisilvertech.com. Review both payroll emails and identify the one with the expected company domain.",
         "comparison": true,
         "emails": [
           {
@@ -65,129 +64,161 @@
         "options": [
           "Email 1 only",
           "Email 2 only",
-          "Both emails are legitimate",
-          "Neither email is legitimate"
+          "Both emails",
+          "Neither email"
         ],
         "correct": 1,
-        "explanation": "Email 2 uses fujisilvertech.com, your company's real domain. Email 1 uses fujisilvertech.co, with the final m missing, in both the sender address and the link. The sender also uses the misspelled name payrole. Always read a domain to its last letter."
+        "explanation": "Email 1 uses fujisilvertech.co instead of fujisilvertech.com and contains spelling errors. Email 2 uses the expected domain."
       },
       {
-        "category": "ACCOUNT SECURITY",
-        "title": "Question 4: Fake Microsoft Sign-In",
-        "scenario": "You typed your work password into a fake page, which then sent you on to the real Microsoft 365 sign-in, where you signed in normally. Nothing seems wrong. What is the best sequence of actions?",
-        "email": {
-          "label": "Message under review",
-          "sender": "Microsoft 365 Support",
-          "sender_email": "security@microsoft-account.example",
-          "to": "you@fujisilvertech.com",
-          "subject": "Your Microsoft 365 account requires attention",
-          "body": "Hello,\nYour account requires a quick security check. Please sign in using the link below to avoid interruption to your work services.\nMicrosoft 365 Support",
-          "link": "https://microsoft-login.example/verify"
-        },
-        "options": [
-          "Change your password from the official page, and report it only if you later notice unusual activity",
-          "Report the incident to IT security, then change your password only after they reply so their investigation is not disturbed",
-          "Report the incident to IT security, then sign out of all devices and wait for IT to say whether a password change is needed",
-          "Change your password from the official page, then report the incident to IT security so sessions and mailbox rules can be checked"
+        "category": "EMAIL SECURITY",
+        "title": "Question 4: Identify the Suspicious Microsoft 365 Email",
+        "scenario": "You receive two Microsoft 365 security notifications. Both claim your account requires verification. Review the sender addresses, authentication results and links. Which email contains stronger phishing indicators?",
+        "comparison": true,
+        "emails": [
+          {
+            "label": "Email 1",
+            "sender": "Microsoft 365 Security",
+            "sender_email": "security@microsoft.com",
+            "to": "you@fujisilvertech.com",
+            "reply_to": "support@micros0ft-help.com",
+            "subject": "Urgent: Account Verification Required",
+            "body": "Hello,\nWe detected unusual activity on your account. Your access will be suspended within 2 hours unless you complete verification.\nMicrosoft 365 Security",
+            "link": "https://login-micros0ft.example/verify",
+            "spf": "FAIL",
+            "dkim": "FAIL",
+            "dmarc": "FAIL"
+          },
+          {
+            "label": "Email 2",
+            "sender": "Microsoft 365 Security",
+            "sender_email": "security@microsoft.com",
+            "to": "you@fujisilvertech.com",
+            "reply_to": "security@microsoft.com",
+            "subject": "Account Security Notification",
+            "body": "Hello,\nA security notification is available for your account. Review your recent sign-in activity through your Microsoft account security portal.\nMicrosoft 365 Security",
+            "link": "https://mysignins.microsoft.com/",
+            "spf": "PASS",
+            "dkim": "PASS",
+            "dmarc": "PASS"
+          }
         ],
-        "correct": 3,
-        "explanation": "Changing the password first cuts the attacker off, and reporting lets IT check active sessions, mailbox forwarding rules and other accounts that use the same password. The other options delay the fix or hide the incident. A normal-looking redirect is exactly how this attack covers its tracks."
-      },
-      {
-        "category": "FILE SHARING",
-        "title": "Question 5: The OneDrive Shared Folder",
-        "scenario": "A colleague in your department shares a OneDrive folder called Team Reviews 2026. The notice comes from Microsoft's real notification address, but the folder asks you to sign in again, and this colleague has never shared files with you before. What is the best next step?",
-        "email": {
-          "label": "Message under review",
-          "sender": "Microsoft OneDrive",
-          "sender_email": "no-reply@notification.microsoft.com",
-          "to": "you@fujisilvertech.com",
-          "subject": "A colleague shared Team Reviews 2026 with you",
-          "body": "Hello,\nA colleague has shared a folder named Team Reviews 2026 with you. Open the folder to view the shared documents.\nMicrosoft OneDrive",
-          "link": "https://onedrive-access.example/shared/team-reviews"
-        },
         "options": [
-          "Forward the share notice to your manager and wait for them to say whether it is safe",
-          "Message your colleague on Teams to confirm, and open the link yourself while you wait for the reply",
-          "Sign in through the page, because the notice came from Microsoft's real notification address",
-          "Open OneDrive from your own bookmark to see whether the folder appears under Shared with me, and confirm with your colleague on Teams"
+          "Email 1, because authentication fails and the Reply-To domain differs",
+          "Email 2, because authentication passes and the link appears genuine",
+          "Both emails, because security notifications commonly request verification",
+          "Neither email, because authentication results cannot establish identity"
         ],
-        "correct": 3,
-        "explanation": "A real share shows up inside your own OneDrive, so checking there avoids the link entirely, and confirming with the colleague catches a compromised account. A real Microsoft sender proves nothing if the colleague's account was taken over. Opening the link or relying on someone else to verify it does not provide the same protection."
+        "correct": 0,
+        "explanation": "Email 1 has multiple phishing indicators, including failed SPF, DKIM and DMARC checks, a suspicious Reply-To domain and a deceptive URL. Email 2 has stronger authentication indicators, although successful authentication alone does not guarantee safety."
       },
       {
         "category": "SPOT THE GENUINE EMAIL",
-        "title": "Question 6: Identify the Legitimate OneDrive Email",
-        "scenario": "Microsoft sends OneDrive and Microsoft 365 emails from microsoft.com. Your work account receives the two emails below. Which one is legitimate?",
+        "title": "Question 5: Identify the Genuine OneDrive Share Notice",
+        "scenario": "Two OneDrive sharing notifications look almost identical. Review the sender addresses, links and message text. Which email uses the expected Microsoft notification domain?",
         "comparison": true,
         "emails": [
           {
             "label": "Email 1",
             "sender": "Microsoft OneDrive",
-            "sender_email": "no-reply@rnicrosoft.com",
+            "sender_email": "no-reply@notification-micros0ft.com",
             "to": "you@fujisilvertech.com",
-            "subject": "Your OneDrive storage is almost full",
-            "body": "Hi,\nYour OneDrive storage is almost full. Free up space or add storage to keep syncing your files immediatly.\nThe Microsoft OneDrive team",
-            "link": "https://www.rnicrosoft.com/microsoft-365/onedrive/plans"
+            "subject": "Team Reviews 2026 shared with you",
+            "body": "Hello,\nA colleague has shared Team Reviews 2026. Open the follder to review the documents.\nMicrosoft OneDrive",
+            "link": "https://onedrive-access.example/shared/team-reviews"
           },
           {
             "label": "Email 2",
             "sender": "Microsoft OneDrive",
-            "sender_email": "no-reply@microsoft.com",
+            "sender_email": "no-reply@notification.microsoft.com",
             "to": "you@fujisilvertech.com",
-            "subject": "Your OneDrive storage is almost full",
-            "body": "Hi,\nYour OneDrive storage is almost full. Free up space or add storage to keep syncing your files immediately.\nThe Microsoft OneDrive team",
-            "link": "https://www.microsoft.com/microsoft-365/onedrive/plans"
+            "subject": "Team Reviews 2026 shared with you",
+            "body": "Hello,\nA colleague has shared Team Reviews 2026. Open OneDrive to review the documents.\nMicrosoft OneDrive",
+            "link": "https://onedrive.live.com/"
           }
         ],
         "options": [
           "Email 1 only",
           "Email 2 only",
-          "Both emails are legitimate",
-          "Neither email is legitimate"
+          "Both emails",
+          "Neither email"
         ],
         "correct": 1,
-        "explanation": "Email 1 uses rnicrosoft.com: the letters r and n side by side can look like an m. It also misspells immediately. Email 2 uses the real microsoft.com domain. When in doubt, open OneDrive yourself and check your storage there."
+        "explanation": "Email 1 uses micros0ft with a zero instead of the letter o and contains the spelling mistake follder. Email 2 uses the expected Microsoft domain."
+      },
+      {
+        "category": "SPOT THE GENUINE EMAIL",
+        "title": "Question 6: Identify the Legitimate OneDrive Email",
+        "scenario": "You receive two OneDrive storage notifications. Carefully examine the sender addresses, message text and website links. Which email uses Microsoft's genuine domain?",
+        "comparison": true,
+        "emails": [
+          {
+            "label": "Email 1",
+            "sender": "Microsoft OneDrive",
+            "sender_email": "no-reply@microsoft.com",
+            "to": "you@fujisilvertech.com",
+            "subject": "Your OneDrive storage is almost full",
+            "body": "Hi,\nYour OneDrive storage is almost full. Free up space immediately to continue syncing.\nThe Microsoft OneDrive Team",
+            "link": "https://www.microsoft.com/microsoft-365/onedrive/plans"
+          },
+          {
+            "label": "Email 2",
+            "sender": "Microsoft OneDrive",
+            "sender_email": "no-reply@rnicrosoft.com",
+            "to": "you@fujisilvertech.com",
+            "subject": "Your OneDrive storage is almost full",
+            "body": "Hi,\nYour OneDrive storage is almost full. Free up space immediatly to continue syncing.\nThe Microsoft OneDrive Team",
+            "link": "https://www.rnicrosoft.com/microsoft-365/onedrive/plans"
+          }
+        ],
+        "options": [
+          "Email 1 only",
+          "Email 2 only",
+          "Both emails",
+          "Neither email"
+        ],
+        "correct": 0,
+        "explanation": "Email 2 uses rnicrosoft.com, where the letters r and n imitate m. Email 1 uses microsoft.com."
       },
       {
         "category": "PASSWORD SECURITY",
         "title": "Question 7: Password Expiry Notice",
-        "scenario": "An email from IT Service Desk says your password expires in 3 hours and links to a sign-in page. The sender address and the link both show your company's real domain, and IT announced last week that expiry notices were coming. What is the strongest next step?",
+        "scenario": "IT sends a password expiry notification. The sender and link appear to use your company's real domain. What is the safest response?",
         "email": {
           "label": "Message under review",
           "sender": "IT Service Desk",
           "sender_email": "it-support@fujisilvertech.com",
           "to": "you@fujisilvertech.com",
           "subject": "Reminder: Your password expires soon",
-          "body": "Hello,\nYour work password is due to expire in 3 hours. Please review your account status through the company sign-in portal.\nIT Service Desk",
+          "body": "Hello,\nYour work password expires in 3 hours. Please review your account status through the company portal.\nIT Service Desk",
           "link": "https://login.fujisilvertech.com/password"
         },
         "options": [
-          "Open the password page from your own bookmark, since a genuine expiry will show there, and report the email to IT if it does not",
-          "Check the sender address and the link in the email, and sign in through the link if both show your company's domain",
-          "Reply to the email asking the service desk to confirm, and sign in through the link once they say yes",
-          "Use the link, because the sender address, the domain and last week's announcement all match"
+          "Access the password portal independently using your saved bookmark",
+          "Check the sender and link before opening the email's website",
+          "Reply to the sender requesting confirmation of the expiry notice",
+          "Use the provided link because the company domain appears correct"
         ],
         "correct": 0,
-        "explanation": "Even when everything matches, the safest check is to reach the real site yourself: a genuine expiry will appear there. Sender names can be spoofed and accounts can be compromised. Replying to the email reaches the same person who sent it."
+        "explanation": "Accessing the official portal independently reduces the risk of following a deceptive email link."
       },
       {
         "category": "ACCOUNT SECURITY",
         "title": "Question 8: Understanding MFA",
-        "scenario": "Your company is rolling out MFA for all staff. What does MFA stand for, and how does it protect your account?",
+        "scenario": "Your company is implementing MFA for employee accounts. What does MFA mean?",
         "options": [
-          "Managed File Access; it limits which folders in the company drive you can open",
-          "Multi-Function Antivirus; it scans each file you download for harmful software",
-          "Multi-Factor Authentication; it asks for a second proof of identity (such as a code or an approval on your phone) in addition to your password",
-          "Mandatory Firewall Activation; it blocks every email sent from unknown senders"
+          "Managed File Access, controlling access to company documents",
+          "Multi-Function Antivirus, scanning files for malicious software",
+          "Multi-Factor Authentication, requiring additional identity verification",
+          "Mandatory Firewall Activation, blocking unauthorized network traffic"
         ],
         "correct": 2,
-        "explanation": "MFA means Multi-Factor Authentication. If your password is stolen, the attacker still needs the second factor. Never approve a prompt or share a code that you did not trigger yourself."
+        "explanation": "MFA means Multi-Factor Authentication and requires an additional authentication factor beyond a password."
       },
       {
         "category": "SPOT THE GENUINE EMAIL",
         "title": "Question 9: Identify the Legitimate Google Storage Email",
-        "scenario": "Your Google account is running low on storage. Google's real emails come from google.com. Which of these two emails is legitimate?",
+        "scenario": "Your Google account receives two storage notifications. Which email uses Google's legitimate domain?",
         "comparison": true,
         "emails": [
           {
@@ -196,7 +227,7 @@
             "sender_email": "no-reply@google.com",
             "to": "you@fujisilvertech.com",
             "subject": "Your Google storage is 95% full",
-            "body": "Hi,\nYour Google storage is 95% full. Remove old files or get more storage to avoid any interruption.\nThe Google One team",
+            "body": "Hi,\nYour Google storage is 95% full. Remove old files or add storage to avoid interruption.\nGoogle One Team",
             "link": "https://one.google.com/storage"
           },
           {
@@ -205,253 +236,265 @@
             "sender_email": "no-reply@googlle.com",
             "to": "you@fujisilvertech.com",
             "subject": "Your Google storage is 95% full",
-            "body": "Hi,\nYour Google storage is 95% full. Remove old files or get more storage to avoid any interuption.\nThe Google One team",
+            "body": "Hi,\nYour Google storage is 95% full. Remove old files or add storage to avoid interuption.\nGoogle One Team",
             "link": "https://one.googlle.com/storage"
           }
         ],
         "options": [
           "Email 1 only",
           "Email 2 only",
-          "Both emails are legitimate",
-          "Neither email is legitimate"
+          "Both emails",
+          "Neither email"
         ],
         "correct": 0,
-        "explanation": "Email 2 uses googlle.com, with an extra l, in both the sender address and the link, and misspells interruption. Email 1 uses Google's real domain, google.com. For any storage warning, you can also check your own Google account directly."
+        "explanation": "Email 2 contains an extra l in googlle.com and a spelling mistake."
       },
       {
-        "category": "SOCIAL ENGINEERING",
-        "title": "Question 10: Managing Director Impersonation",
-        "scenario": "You get a WhatsApp message from an unknown number that uses the Managing Director's photo and name: I am in a client meeting and cannot take calls. Buy ₹50,000 of Amazon vouchers for a client gift and send me the codes here; Accounts will reimburse you today. It mentions a real client visit your team has been preparing for. What is the best action?",
+        "category": "EMAIL SECURITY",
+        "title": "Question 10: Unexpected SharePoint Document",
+        "scenario": "You receive an email appearing to come from your company's HR department. It asks you to review an updated employee policy. The sender uses your company's domain, but the document link opens an unfamiliar website. What should you do before opening the link?",
         "email": {
-          "label": "Related message",
-          "sender": "Unknown WhatsApp Number",
-          "sender_email": "Not available",
-          "to": "Your WhatsApp account",
-          "subject": "Urgent request from Managing Director",
-          "body": "I am in a client meeting and cannot take calls. Buy ₹50,000 of Amazon vouchers for a client gift and send me the codes here. Accounts will reimburse you today.",
-          "link": "No link provided"
+          "label": "Message under review",
+          "sender": "HR Department",
+          "sender_email": "hr@fujisilvertech.com",
+          "to": "you@fujisilvertech.com",
+          "subject": "Updated Employee Policy - Review Required",
+          "body": "Hello,\nThe updated employee policy is now available. All employees are requested to review the document before Friday.\nPlease use the link below to access the updated policy.\nRegards,\nHR Department",
+          "link": "https://fujisilvertech-documents.example/policy-review"
         },
         "options": [
-          "Do not buy anything; contact the Managing Director or their office on their saved number or the company directory, and report the WhatsApp message to IT security",
-          "Reply on WhatsApp asking the sender to confirm the client's name, and buy the vouchers if the answer is correct",
-          "Buy the vouchers, since the message mentions a real client visit that only someone inside the company would know about",
-          "Do not buy anything; reply on WhatsApp that you need approval from Accounts first, and see how the sender responds"
+          "Open the link after checking that the email uses the company domain",
+          "Forward the email to a colleague and ask them to test the document",
+          "Open the company SharePoint portal independently and verify the document",
+          "Reply to the sender requesting confirmation before using the same link"
         ],
-        "correct": 0,
-        "explanation": "This is impersonation of a senior leader over a messaging app. A client visit is easy to learn from a leaked message, a social media post or an earlier compromise, so it proves nothing. Any reply, even a question or a stalling answer, keeps the attacker talking and lets them adapt. Verify through a number you already trust and report it."
+        "correct": 2,
+        "explanation": "A legitimate-looking sender address does not guarantee that an email is safe. Access the company's SharePoint portal independently and verify the document before opening any unexpected link."
       }
     ],
     "B": [
       {
         "category": "SMS PHISHING",
         "title": "Question 1: Suspicious Courier SMS",
-        "scenario": "You ordered stationery for the plant. A text arrives in the same SMS thread as the courier's earlier genuine updates: Delivery on hold, pin code mismatch. Update within 12 hours: courier-update.in/FS4471. The order number in the text is correct. What is the best next action?",
+        "scenario": "You receive an SMS about a delayed courier delivery. The message appears in an existing courier conversation and contains your correct tracking number.",
         "email": {
-          "label": "Message under review",
+          "label": "SMS message",
           "sender": "Courier Delivery",
           "sender_email": "SMS sender ID",
           "to": "Your mobile number",
           "subject": "Delivery on hold",
-          "body": "Delivery on hold, pin code mismatch. Update within 12 hours to avoid return of your parcel.",
+          "body": "Delivery on hold. PIN code mismatch. Update within 12 hours to avoid return of parcel FS4471.",
           "link": "https://courier-update.example/FS4471"
         },
         "options": [
-          "Open the link on your phone, but only confirm the pin code and enter no name, phone number or payment details",
-          "Look up the order in the courier's official app or website using your tracking number, and report the text to IT security",
-          "Search for the courier's name, open the first result, and confirm the address there",
-          "Reply to the text with your correct pin code, since replying is safer than opening a link"
+          "Open the SMS link and provide only the delivery PIN code",
+          "Verify the shipment through the courier's official application",
+          "Search for the courier online and use the first search result",
+          "Reply to the SMS with the correct delivery address details"
         ],
         "correct": 1,
-        "explanation": "Attackers can slip texts into an existing thread by faking the sender name, and a correct order number can come from an earlier leak, so neither proves the text is genuine. Look the order up yourself with your tracking number and report the text. Confirming the pin code or replying with it still gives details to the sender, and the first search result can be a paid fake advert."
+        "explanation": "SMS sender IDs can be spoofed. Verify delivery information through the official courier website or application."
       },
       {
         "category": "PHISHING BASICS",
         "title": "Question 2: Spear Phishing",
-        "scenario": "What is spear phishing, for example when you receive a message that names your manager and your current project?",
+        "scenario": "An attacker sends an email containing your name, manager's name and current project details. What type of phishing does this represent?",
         "options": [
-          "A phishing attack that spreads automatically from one infected computer to others on the same network",
-          "A phishing attack that is carried out through a phone call instead of an email",
-          "A phishing attack sent to thousands of random people with the same generic message",
-          "A phishing attack aimed at one specific person or a small group, using personal details such as their name, role or projects to look believable"
+          "A malware attack that spreads automatically between connected devices",
+          "A phishing attack performed through telephone conversations",
+          "A phishing campaign sending generic emails to many recipients",
+          "A targeted phishing attack using information about the recipient"
         ],
         "correct": 3,
-        "explanation": "Spear phishing is targeted and personalised. The mass-message option describes general phishing, the phone-call option is vishing, and the automatically spreading attack describes a computer worm."
+        "explanation": "Spear phishing targets specific individuals using personalized information."
       },
       {
         "category": "SOFTWARE SECURITY",
         "title": "Question 3: Fake Zoom Plug-In",
-        "scenario": "In a Zoom meeting with a real supplier you work with, the host posts a link in chat to download the updated meeting plug-in for screen sharing. The host's name matches your supplier contact, but they joined from a new Zoom account. What is the best response?",
+        "scenario": "During a supplier meeting, the host shares a link requesting participants to install a Zoom screen-sharing plug-in.",
         "email": {
           "label": "Meeting chat message",
           "sender": "Supplier Meeting Host",
-          "sender_email": "Not available",
+          "sender_email": "Zoom meeting chat",
           "to": "Meeting participants",
           "subject": "Updated screen-sharing plug-in",
-          "body": "Please download the updated meeting plug-in to enable screen sharing for this meeting. Install it before continuing.",
+          "body": "Please install the updated screen-sharing plug-in before continuing with the meeting.",
           "link": "https://zoom-plugin-download.example/update"
         },
         "options": [
-          "Do not install it, ask the host to share the screen without it, and update only through the official Zoom app or your company's software portal",
-          "Download it but scan it with antivirus before you run it",
-          "Install it from the host's link, since the host is your known supplier contact",
-          "Install it only after the host confirms in the chat that it is safe"
+          "Avoid the link and install updates through official software sources",
+          "Download the installer and scan it before running the application",
+          "Install the plug-in because the supplier organized the meeting",
+          "Ask the meeting host to confirm the installation link in chat"
         ],
         "correct": 0,
-        "explanation": "A supplier account can be compromised or imitated, and fake plug-in downloads are a common way to deliver harmful software. Update only through official sources. Confirmation in the same chat can come from the attacker, and a scan does not catch everything."
+        "explanation": "Software should be installed through official vendor applications or approved company software portals."
       },
       {
         "category": "AI THREATS",
         "title": "Question 4: AI-Gathered Personal Details",
-        "scenario": "Attackers use AI tools to collect details from LinkedIn, company websites and social media. You receive an email that mentions your manager's name, your current project and a conference you recently attended. What does this tell you?",
+        "scenario": "An email mentions your manager, current project and a conference you recently attended. How should you assess it?",
         "email": {
           "label": "Message under review",
           "sender": "Project Coordination",
           "sender_email": "project-updates@fujisilvertech.example",
           "to": "you@fujisilvertech.com",
           "subject": "Follow-up on your recent conference",
-          "body": "Hello,\nFollowing your recent conference and the current project discussions with your manager, please review the attached project update.\nRegards,\nProject Coordination",
+          "body": "Hello,\nFollowing your recent conference and discussions with your manager, please review the attached project update.\nProject Coordination",
           "link": "https://project-review.example/document"
         },
         "options": [
-          "Accurate personal details do not prove the sender is genuine, since AI tools can gather them from public profiles, so judge the sender, the link and the request instead",
-          "The email is probably from a colleague, because attackers only guess generic details",
-          "The email is only suspicious if it also contains a link or an attachment",
-          "The email must be genuine, because outsiders cannot know these details"
+          "Verify the sender and request because personal details can be collected",
+          "Trust the email because it accurately references your recent activities",
+          "Consider the message safe if it does not contain an attachment",
+          "Assume the message is genuine because outsiders lack project details"
         ],
         "correct": 0,
-        "explanation": "Names, projects and events are often public, and AI can gather and use them in seconds to make a message feel personal. Judge the sender address, the link and what is being asked. A request for money, data or a reply can be dangerous even without a link or attachment."
+        "explanation": "AI tools can collect publicly available information and use it to create convincing phishing messages."
       },
       {
-        "category": "DOCUMENT FRAUD",
-        "title": "Question 5: Suspicious DocuSign Request",
-        "scenario": "A DocuSign email sent to your work address really comes from DocuSign and the envelope opens on docusign.com, but you do not know the sender, a person at Narmada Steel Procurement, and the document is titled Vendor Payment Update. What is the best next action?",
-        "email": {
-          "label": "Message under review",
-          "sender": "DocuSign",
-          "sender_email": "dse@docusign.net",
-          "to": "you@fujisilvertech.com",
-          "subject": "Please review and sign: Vendor Payment Update",
-          "body": "Hello,\nNarmada Steel Procurement has sent you a document titled Vendor Payment Update for your review and signature.\nPlease review the document at your earliest convenience.\nDocuSign",
-          "link": "https://www.docusign.com/document/12345"
-        },
+        "category": "BUSINESS EMAIL COMPROMISE",
+        "title": "Question 5: Suspicious Supplier Invoice",
+        "scenario": "Your accounts team receives two supplier emails regarding pending invoices. Both appear to come from known suppliers. One requests a change in bank details. Which email requires additional verification before processing?",
+        "comparison": true,
+        "emails": [
+          {
+            "label": "Email 1",
+            "sender": "Supplier Accounts",
+            "sender_email": "accounts@narmadasteel.com",
+            "to": "accounts@fujisilvertech.com",
+            "subject": "Invoice Payment Reminder",
+            "body": "Hello,\nThis is a reminder that invoice NS-2026-458 remains pending. Please process the payment using our existing registered bank details.\nRegards,\nAccounts Team",
+            "link": "Attachment: Invoice_NS-2026-458.pdf"
+          },
+          {
+            "label": "Email 2",
+            "sender": "Supplier Accounts",
+            "sender_email": "accounts@narmadasteel.com",
+            "to": "accounts@fujisilvertech.com",
+            "subject": "Urgent: Updated Bank Details",
+            "body": "Hello,\nOur company has recently changed its banking arrangements. Please use the updated bank details attached for all pending payments. Kindly process the payment today to avoid delays.\nRegards,\nAccounts Team",
+            "link": "Attachment: Updated_Bank_Details.pdf"
+          }
+        ],
         "options": [
-          "Sign it, since the email and the page both come from the genuine DocuSign service",
-          "Contact the named sender or Narmada Steel Procurement on a phone number you already have, and do not sign until they confirm",
-          "Open the document without signing, read it fully, and sign only if nothing in it looks wrong",
-          "Sign it only after checking that the company logo on the document matches the real Narmada Steel logo"
+          "Email 1, because payment reminders can be used in phishing campaigns",
+          "Email 2, because changing bank details requires independent confirmation",
+          "Both emails, because all supplier invoices should be treated as malicious",
+          "Neither email, because both messages use the supplier's known address"
         ],
         "correct": 1,
-        "explanation": "Attackers can send real DocuSign envelopes from their own accounts, so the real service does not prove the sender is real. Confirm with Narmada Steel through a number you already hold. A logo is easy to copy, and reading the document cannot tell you whether the request is genuine."
+        "explanation": "Email 2 requests a change to bank details, which is a common business email compromise technique. Verify the change using contact details already stored in company records. Email 1 should still follow normal invoice validation procedures."
       },
       {
         "category": "PHISHING BASICS",
         "title": "Question 6: Look-Alike Domains",
-        "scenario": "What is a look-alike (spoofed) domain, for example rnicrosoft.com pretending to be microsoft.com?",
+        "scenario": "An attacker registers rnicrosoft.com to impersonate microsoft.com. What is this technique?",
         "options": [
-          "An address made to look almost the same as a real company's address, by adding, swapping or changing a few characters, so people mistake it for the real one",
-          "A backup web address that a company registers so staff can still reach its site if the main one is down",
-          "An address that hides a person's identity by routing their emails through several servers",
-          "A temporary web address that IT creates to test new company applications before they go live"
+          "Domain impersonation using visually similar characters or spellings",
+          "Registering a backup domain for legitimate business continuity",
+          "Routing email through different servers to conceal the sender",
+          "Creating a temporary domain for internal application testing"
         ],
         "correct": 0,
-        "explanation": "A look-alike domain copies a real name with small changes: an extra letter, a swapped letter, a missing letter, letters that merge (such as rn looking like m) or a different ending such as .co. Always read the whole domain, letter by letter."
+        "explanation": "Look-alike domains imitate legitimate domains using subtle spelling or character substitutions."
       },
       {
         "category": "MALICIOUS ATTACHMENTS",
         "title": "Question 7: Suspicious Excel Attachment",
-        "scenario": "A colleague you know well replies on a thread you started yesterday and attaches Vendor_Rates_Q4.xlsm with Enable Content to see the pricing. The email passes every check, but your colleague never uses macros. What is the best next step?",
+        "scenario": "A colleague replies to an existing email thread and attaches a macro-enabled Excel workbook. The message asks you to enable content.",
         "email": {
           "label": "Message under review",
           "sender": "Known Colleague",
           "sender_email": "colleague@fujisilvertech.com",
           "to": "you@fujisilvertech.com",
           "subject": "Re: Vendor rates for Q4",
-          "body": "Hi,\nPlease see the updated vendor rates attached. Open the file and select Enable Content to view the pricing correctly.\nThanks",
+          "body": "Hi,\nPlease find the updated vendor rates attached. Select Enable Content to view the pricing correctly.\nThanks",
           "link": "Attachment: Vendor_Rates_Q4.xlsm"
         },
         "options": [
-          "Open the file in Protected View first, and enable content only if the macros look standard",
-          "Do not open it; confirm with your colleague by phone or Teams, and report it to IT security as a possible compromised account",
-          "Reply on the same thread asking whether the macros are needed, and wait for the answer before opening",
-          "Open the file on a test machine that has no company access, and enable content there"
+          "Open the workbook and enable macros if the document looks familiar",
+          "Verify the attachment through another channel and report concerns",
+          "Reply to the existing email thread to confirm the macro requirement",
+          "Open the workbook on another computer and enable the macros"
         ],
         "correct": 1,
-        "explanation": "The reply may come from a real but compromised account, which is why it passes every check. Contact your colleague outside email and report it. Macros cannot be judged by how they look, and a test machine skips reporting."
+        "explanation": "A compromised account can send malicious attachments through legitimate email conversations."
       },
       {
         "category": "SPOT THE GENUINE EMAIL",
         "title": "Question 8: Identify the Legitimate HR Insurance Email",
-        "scenario": "Both emails below come from HR and both link to the real HR portal. Look at every line, including the sender address and Reply-To. Which one is legitimate?",
+        "scenario": "Two HR insurance notifications contain similar information. Check the sender and Reply-To addresses.",
         "comparison": true,
         "emails": [
           {
             "label": "Email 1",
             "sender": "HR",
             "sender_email": "hr@fujislvertech.com",
-            "to": "you@fujisilvertech.com",
             "reply_to": "hr@fujisilvertch.com",
+            "to": "you@fujisilvertech.com",
             "subject": "Insurance enrolment closes Friday",
-            "body": "Hello,\nGroup insurence enrolment for 2027 closes this Friday.\nPlease confirm your family details in the HR portal.\nQuestions? Just reply to this email.\nHR Team",
+            "body": "Hello,\nGroup insurence enrolment closes this Friday. Please confirm your family details.\nHR Team",
             "link": "https://hr.fujisilvertech.com/insurance"
           },
           {
             "label": "Email 2",
             "sender": "HR",
             "sender_email": "hr@fujisilvertech.com",
-            "to": "you@fujisilvertech.com",
             "reply_to": "hr@fujisilvertech.com",
+            "to": "you@fujisilvertech.com",
             "subject": "Insurance enrolment closes Friday",
-            "body": "Hello,\nGroup insurance enrolment for 2027 closes this Friday.\nPlease confirm your family details in the HR portal.\nQuestions? Just reply to this email.\nHR Team",
+            "body": "Hello,\nGroup insurance enrolment closes this Friday. Please confirm your family details.\nHR Team",
             "link": "https://hr.fujisilvertech.com/insurance"
           }
         ],
         "options": [
           "Email 1 only",
           "Email 2 only",
-          "Both emails are legitimate",
-          "Neither email is legitimate"
+          "Both emails",
+          "Neither email"
         ],
         "correct": 1,
-        "explanation": "Email 1 uses fujislvertech.com in the sender address, with the i missing from silver. Its Reply-To also contains a spelling change. Email 2 uses the correct company domain in both places. Check the sender address and Reply-To before replying."
+        "explanation": "Email 1 contains subtle domain spelling changes in both the sender and Reply-To fields."
       },
       {
         "category": "SPOT THE GENUINE EMAIL",
         "title": "Question 9: Identify the Legitimate GST Reminder",
-        "scenario": "Your company files GST returns. The GST portal's official domain is gst.gov.in. Which of these two reminder emails is legitimate?",
+        "scenario": "Your company receives two GST filing reminders. The official GST portal uses gst.gov.in. Which email uses the correct domain?",
         "comparison": true,
         "emails": [
           {
             "label": "Email 1",
             "sender": "GST Portal",
-            "sender_email": "noreply@gst.gov.in",
+            "sender_email": "noreply@gts.gov.in",
             "to": "you@fujisilvertech.com",
             "subject": "Reminder: GSTR-3B filing due on 20th",
-            "body": "Dear Taxpayer,\nThis is a reminder that your GSTR-3B return for November 2026 is due on 20th December. Please log in to the GST portal to file your return.\nGST Portal",
-            "link": "https://www.gst.gov.in/"
+            "body": "Dear Taxpyer,\nYour GSTR-3B return for November 2026 is due on 20 December. Please log in to file your return.\nGST Portal",
+            "link": "https://www.gts.gov.in/"
           },
           {
             "label": "Email 2",
             "sender": "GST Portal",
-            "sender_email": "noreply@gts.gov.in",
+            "sender_email": "noreply@gst.gov.in",
             "to": "you@fujisilvertech.com",
             "subject": "Reminder: GSTR-3B filing due on 20th",
-            "body": "Dear Taxpyer,\nThis is a reminder that your GSTR-3B return for November 2026 is due on 20th December. Please log in to the GST portal to file your return.\nGST Portal",
-            "link": "https://www.gts.gov.in/"
+            "body": "Dear Taxpayer,\nYour GSTR-3B return for November 2026 is due on 20 December. Please log in to file your return.\nGST Portal",
+            "link": "https://www.gst.gov.in/"
           }
         ],
         "options": [
           "Email 1 only",
           "Email 2 only",
-          "Both emails are legitimate",
-          "Neither email is legitimate"
+          "Both emails",
+          "Neither email"
         ],
-        "correct": 0,
-        "explanation": "Email 2 uses gts.gov.in, where two letters of gst are swapped, in both the sender address and the link, and misspells Taxpayer. Email 1 uses the real gst.gov.in. For any return deadline, type the portal address yourself or use your bookmark."
+        "correct": 1,
+        "explanation": "Email 1 uses gts.gov.in instead of gst.gov.in and misspells Taxpayer."
       },
       {
         "category": "SPOT THE GENUINE EMAIL",
         "title": "Question 10: Two Genuine Company Updates",
-        "scenario": "You receive two different emails from company departments. One is an HR benefits update and the other is a Facilities maintenance notice. Both use the company's genuine email domain and link to the appropriate internal company pages. Which email is legitimate?",
+        "scenario": "You receive two messages from different company departments. Both use the correct company domain. Which email uses the expected company addresses and destinations?",
         "comparison": true,
         "emails": [
           {
@@ -459,8 +502,8 @@
             "sender": "HR Team",
             "sender_email": "hr@fujisilvertech.com",
             "to": "you@fujisilvertech.com",
-            "subject": "Reminder: Update your employee benefits",
-            "body": "Hello,\nThis is a reminder to review your employee benefits details for the upcoming year. Please use the employee portal to check your current selections.\nRegards,\nHR Team",
+            "subject": "Review your employee benefits",
+            "body": "Hello,\nPlease review your employee benefits for the upcoming year through the employee portal.\nHR Team",
             "link": "https://hr.fujisilvertech.com/benefits"
           },
           {
@@ -468,74 +511,95 @@
             "sender": "Facilities Team",
             "sender_email": "facilities@fujisilvertech.com",
             "to": "you@fujisilvertech.com",
-            "subject": "Planned maintenance in the office",
-            "body": "Hello,\nPlease note that scheduled maintenance will take place in the office this Saturday. Some meeting rooms may be unavailable during this period.\nRegards,\nFacilities Team",
+            "subject": "Planned office maintenance",
+            "body": "Hello,\nScheduled office maintenance will take place this Saturday. Some meeting rooms may be unavailable.\nFacilities Team",
             "link": "https://intranet.fujisilvertech.com/facilities/updates"
           }
         ],
         "options": [
           "Email 1 only",
           "Email 2 only",
-          "Both emails are legitimate",
-          "Neither email is legitimate"
+          "Both emails",
+          "Neither email"
         ],
         "correct": 2,
-        "explanation": "Both emails use the correct fujisilvertech.com company domain, come from relevant company departments and link to company pages. The messages are different, but that does not make either one suspicious. Always check the sender and destination rather than assuming only one message can be genuine."
+        "explanation": "Both simulated emails use the expected company domain and relevant internal destinations."
       }
     ],
     "C": [
       {
         "category": "AI THREATS",
         "title": "Question 1: AI Chatbot Impersonation",
-        "scenario": "While searching for a software tool for work, a website opens a chat window where an AI assistant answers instantly and politely, then asks you to sign in with your work account to verify your licence. What is the key risk?",
+        "scenario": "A software website opens an AI chatbot that asks you to sign in with your company account to verify your licence.",
         "email": {
           "label": "Website chat message",
           "sender": "Software Licence Assistant",
-          "sender_email": "Not available",
+          "sender_email": "Website live chat",
           "to": "Website visitor",
           "subject": "Verify your work licence",
-          "body": "Hello! I can help you verify your software licence. Please sign in with your company account to continue.",
+          "body": "Hello! Please sign in with your company account to verify your software licence.",
           "link": "https://software-licence-check.example/sign-in"
         },
         "options": [
-          "The chat is safe as long as it asks you to sign in rather than to download a file",
-          "A polite, instant chat does not prove the site is genuine, since AI can run convincing chats on fake sites, so sign in only on the official address you reached yourself",
-          "A convincing, fast chat means the website is genuine, since fake sites cannot run live chats",
-          "The chat is safe as long as the website address begins with https"
+          "Trust the chatbot because it requests credentials without a download",
+          "Verify the website independently before entering company credentials",
+          "Trust the website because the chatbot responds immediately",
+          "Consider the website safe because the connection uses HTTPS"
         ],
         "correct": 1,
-        "explanation": "AI chatbots can now run natural, helpful conversations on fake sites, so a good chat proves nothing. Reach the vendor through your own bookmark or the company portal. HTTPS only means the connection is encrypted, not that the site is honest."
+        "explanation": "AI chatbots can be deployed on phishing websites. A convincing conversation does not establish legitimacy."
       },
       {
         "category": "PHISHING BASICS",
         "title": "Question 2: Whaling",
-        "scenario": "What is whaling, such as a fake email aimed at your company's Managing Director or CFO?",
+        "scenario": "An attacker creates a targeted phishing message for your company's CEO or CFO. What is this attack called?",
         "options": [
-          "A phishing attack that is carried out through voice calls",
-          "A phishing attack that sends the same message to many employees at the same time",
-          "A phishing attack aimed at senior leaders such as the CEO or CFO, because they can approve large payments or access sensitive data",
-          "A phishing attack that uses fake wireless networks in public places"
+          "Vishing, targeting employees through fraudulent telephone conversations",
+          "Mass phishing, sending identical messages to multiple recipients",
+          "Whaling, targeting senior executives with personalized phishing",
+          "Evil twin, impersonating legitimate wireless network connections"
         ],
         "correct": 2,
-        "explanation": "Whaling targets the big fish in a company. The mass-message option describes general phishing, the voice-call option is vishing, and the fake wireless network option describes a different attack."
+        "explanation": "Whaling is a form of spear phishing aimed at senior executives and other high-value individuals."
       },
       {
-        "category": "QR PHISHING",
-        "title": "Question 3: QR Phishing (Quishing)",
-        "scenario": "A poster in the canteen shows a QR code for free staff benefits. What is QR phishing (also called quishing)?",
-        "options": [
-          "Sending a harmful email attachment that contains a QR code inside it",
-          "Using a fake QR (Quick Response) code scanner app that steals your contacts",
-          "Hacking a company's QR code generator to change the prices it displays",
-          "Placing a malicious QR code in an email, poster or sticker so that scanning it takes you to a fake website or harmful download"
+        "category": "ADVANCED EMAIL SECURITY",
+        "title": "Question 3: Suspicious Microsoft Teams Invitation",
+        "scenario": "You receive two Microsoft Teams meeting invitations. Both appear to be from the same project coordinator. Review the sender addresses and meeting links. Which email contains stronger phishing indicators?",
+        "comparison": true,
+        "emails": [
+          {
+            "label": "Email 1",
+            "sender": "Project Coordinator",
+            "sender_email": "project.coordinator@fujisilvertech.com",
+            "to": "you@fujisilvertech.com",
+            "subject": "Project Review Meeting",
+            "body": "Hello,\nYou are invited to the project review meeting scheduled for tomorrow at 11:00 AM. Please join using the meeting link below.\nRegards,\nProject Coordinator",
+            "link": "https://teams.microsoft.com/l/meetup-join/19-meeting-ABC123"
+          },
+          {
+            "label": "Email 2",
+            "sender": "Project Coordinator",
+            "sender_email": "project.coordinator@fujisilvertech.com",
+            "to": "you@fujisilvertech.com",
+            "subject": "Project Review Meeting",
+            "body": "Hello,\nYou are invited to the project review meeting scheduled for tomorrow at 11:00 AM. Please join using the meeting link below.\nRegards,\nProject Coordinator",
+            "link": "https://teams.micr0soft.com/l/meetup-join/19-meeting-ABC123"
+          }
         ],
-        "correct": 3,
-        "explanation": "In quishing the web address is hidden inside the QR image, so you cannot read it before scanning, and many email filters cannot read it either. Treat QR codes like links: only scan codes you trust."
+        "options": [
+          "Email 1, because the meeting invitation uses an external Microsoft service",
+          "Email 2, because the meeting URL contains a deceptive domain spelling",
+          "Both emails, because meeting invitations can contain external website links",
+          "Neither email, because the sender address matches the company domain"
+        ],
+        "correct": 1,
+        "explanation": "Email 2 contains micr0soft.com, where the letter o has been replaced with the number zero. The sender address may appear legitimate, but the destination URL reveals a phishing indicator."
       },
       {
         "category": "SPOT THE GENUINE EMAIL",
         "title": "Question 4: Identify the Legitimate Calendar Invitation",
-        "scenario": "Both emails come from your company's calendar address. Which meeting invitation is legitimate?",
+        "scenario": "Two calendar invitations appear to come from your company's calendar service. Examine the meeting links carefully.",
         "comparison": true,
         "emails": [
           {
@@ -543,9 +607,9 @@
             "sender": "Calendar",
             "sender_email": "calendar@fujisilvertech.com",
             "to": "you@fujisilvertech.com",
-            "subject": "Meeting invitation: Quarterly Production Review",
-            "body": "Hello,\nYou are invited to the Quarterly Production Review on Monday at 10:00 AM.\nCalendar Team",
-            "link": "https://teams.microsoft.com/l/meetup-join/19-meeting-ZjU4"
+            "subject": "Meeting invitation: Quaterly Production Review",
+            "body": "Hello,\nYou are invited to the Quaterly Production Review on Monday at 10:00 AM.\nCalendar Team",
+            "link": "https://teams.micr0soft.com/l/meetup-join/19-meeting-ZjU4"
           },
           {
             "label": "Email 2",
@@ -553,67 +617,67 @@
             "sender_email": "calendar@fujisilvertech.com",
             "to": "you@fujisilvertech.com",
             "subject": "Meeting invitation: Quarterly Production Review",
-            "body": "Hello,\nYou are invited to the Quaterly Production Review on Monday at 10:00 AM.\nCalendar Team",
-            "link": "https://teams.micr0soft.com/l/meetup-join/19-meeting-ZjU4"
+            "body": "Hello,\nYou are invited to the Quarterly Production Review on Monday at 10:00 AM.\nCalendar Team",
+            "link": "https://teams.microsoft.com/l/meetup-join/19-meeting-ZjU4"
           }
         ],
         "options": [
           "Email 1 only",
           "Email 2 only",
-          "Both emails are legitimate",
-          "Neither email is legitimate"
+          "Both emails",
+          "Neither email"
         ],
-        "correct": 0,
-        "explanation": "In Email 2 the link uses micr0soft.com with a zero instead of the letter o, and the text misspells Quarterly. Email 1 links to the genuine microsoft.com address."
+        "correct": 1,
+        "explanation": "Email 1 uses micr0soft.com with a zero instead of the letter o. Email 2 uses microsoft.com."
       },
       {
-        "category": "MFA ATTACKS",
-        "title": "Question 5: MFA Fatigue Attack",
-        "scenario": "Late at night you receive six Multi-Factor Authentication approval prompts for your work account, then a call: This is the security team. We see repeated sign-in attempts on your account. Approve the next prompt to confirm it is you and we will lock the attacker out. What is the best action?",
+        "category": "CLOUD SECURITY",
+        "title": "Question 5: Suspicious OneDrive File Sharing",
+        "scenario": "You receive a Microsoft OneDrive sharing notification from a colleague. The email appears genuine and the sender address matches the expected Microsoft notification domain. However, the shared document is unexpected and asks you to sign in again. What is the safest next step?",
         "email": {
-          "label": "Related security message",
-          "sender": "Unknown Caller",
-          "sender_email": "Phone call",
-          "to": "You",
-          "subject": "Urgent account security verification",
-          "body": "This is the security team. We see repeated sign-in attempts on your account. Approve the next prompt to confirm it is you and we will lock the attacker out.",
-          "link": "No link provided"
+          "label": "Message under review",
+          "sender": "Microsoft OneDrive",
+          "sender_email": "no-reply@notification.microsoft.com",
+          "to": "you@fujisilvertech.com",
+          "subject": "A colleague shared a document with you",
+          "body": "Hello,\nA colleague has shared a document named Production_Review_2026 with you.\nPlease open the document to review the latest updates.\nMicrosoft OneDrive",
+          "link": "https://onedrive-access.example/shared/production-review"
         },
         "options": [
-          "Deny all prompts and ask the caller for their employee ID before deciding whether to approve",
-          "Approve the next prompt once, because the caller already knows about the attempts and will block the attacker",
-          "Deny all prompts, hang up, report it to IT security using the official number, and change your password",
-          "Deny all prompts, wait for them to stop, and change your password in the morning"
+          "Open the link because Microsoft sent the file-sharing notification",
+          "Sign in to the shared page after confirming the sender's email address",
+          "Forward the notification to another colleague for document verification",
+          "Access OneDrive independently and confirm the sharing request with the colleague"
         ],
-        "correct": 2,
-        "explanation": "The caller is part of the attack: approving a prompt gives the attacker your sign-in. Deny, hang up, and report through an official number, then change your password. An employee ID is easy to fake, and waiting until morning leaves the attacker with a working password."
+        "correct": 3,
+        "explanation": "A genuine Microsoft notification does not guarantee that the shared content is safe. Access OneDrive independently and confirm unexpected sharing requests through a trusted communication channel."
       },
       {
         "category": "SOCIAL ENGINEERING",
         "title": "Question 6: Deepfake Finance Director",
-        "scenario": "In a video call, your company's finance director asks you to release an urgent payment to a new vendor and to keep it quiet until a deal is announced. The face and voice match, the calendar invite came from their real account, and they answered your question about last week's meeting correctly. What is the best action?",
+        "scenario": "During a video call, someone appearing to be your Finance Director requests an urgent confidential payment to a new vendor. The face, voice and meeting details appear genuine.",
         "email": {
           "label": "Related payment request",
           "sender": "Finance Director",
           "sender_email": "finance.director@fujisilvertech.com",
           "to": "you@fujisilvertech.com",
-          "subject": "Urgent: New vendor payment",
-          "body": "Please arrange the urgent payment to the new vendor today. Keep this confidential until the deal is announced. I will explain the details later.",
+          "subject": "Urgent new vendor payment",
+          "body": "Please release the payment today. Keep this confidential until the deal is announced.",
           "link": "No link provided"
         },
         "options": [
-          "Ask them to repeat the request in writing over the company chat system, then release the payment",
-          "Release the payment, because the invite, the voice and the answer to your question all check out",
-          "Pause the payment and confirm through the payment approval process and a directory phone number, since every check so far can be faked or compromised",
-          "Release half the payment now and the rest after confirming by email, to limit the risk"
+          "Request written confirmation through the same company chat system",
+          "Release the payment because the video call appears authentic",
+          "Verify the payment through established approval and contact procedures",
+          "Release a partial payment while waiting for final confirmation"
         ],
         "correct": 2,
-        "explanation": "Faces, voices, invites and correct answers can all be faked or come from a compromised account, and secrecy with a new vendor is the real red flag. Use the approval process and a number from the directory. The same chat channel may be compromised, and paying half still loses money."
+        "explanation": "Deepfake technology can imitate voices and faces. Financial requests require independent verification."
       },
       {
         "category": "SPOT THE GENUINE EMAIL",
         "title": "Question 7: Identify the Legitimate Expense Report Email",
-        "scenario": "Both emails below appear to be sent from company expense addresses. Read the sender addresses and links carefully. Which email is legitimate?",
+        "scenario": "Two expense approval emails contain similar information. Examine the complete destination URLs.",
         "comparison": true,
         "emails": [
           {
@@ -622,7 +686,7 @@
             "sender_email": "expense@fujisilvertech.com",
             "to": "you@fujisilvertech.com",
             "subject": "Expense report #3391 needs your approval",
-            "body": "Hello,\nAn expense report submitted by a member of your team is waiting for your aproval.\nExpenses Team",
+            "body": "Hello,\nAn expense report submitted by your team is waiting for your aproval.\nExpenses Team",
             "link": "https://expenses.fujisilvertech.com-review.net/reports/3391"
           },
           {
@@ -631,45 +695,45 @@
             "sender_email": "expenses@fujisilvertech.com",
             "to": "you@fujisilvertech.com",
             "subject": "Expense report #3391 needs your approval",
-            "body": "Hello,\nAn expense report submitted by a member of your team is waiting for your approval.\nExpenses Team",
+            "body": "Hello,\nAn expense report submitted by your team is waiting for your approval.\nExpenses Team",
             "link": "https://expenses.fujisilvertech.com/reports/3391"
           }
         ],
         "options": [
           "Email 1 only",
           "Email 2 only",
-          "Both emails are legitimate",
-          "Neither email is legitimate"
+          "Both emails",
+          "Neither email"
         ],
         "correct": 1,
-        "explanation": "The real website name is the part just before the first single slash. In Email 1 that part ends in com-review.net, so fujisilvertech.com is only a decoy at the front. Email 1 also uses the different sender name expense instead of expenses and misspells approval. In Email 2 the link genuinely ends at fujisilvertech.com."
+        "explanation": "Email 1 links to com-review.net rather than fujisilvertech.com. The company name is only part of a deceptive subdomain."
       },
       {
         "category": "OAUTH CONSENT PHISHING",
         "title": "Question 8: Suspicious App Permissions",
-        "scenario": "When you sign in to your work Microsoft 365 account, an app called Pipeline Insights asks to read and write all files, read mail and maintain access. The consent screen is on the real Microsoft sign-in page, shows a verified publisher badge, asks for no password, and the app was recommended in an email from a partner. What is the best action?",
+        "scenario": "An application called Pipeline Insights requests permission to read emails, modify files and maintain access to your Microsoft 365 account. The consent page is genuine and the publisher is verified.",
         "email": {
-          "label": "App permission request",
+          "label": "Application permission request",
           "sender": "Partner Solutions",
           "sender_email": "recommendations@partner-solutions.example",
           "to": "you@fujisilvertech.com",
           "subject": "Recommended app for your project",
-          "body": "Hello,\nWe recommend Pipeline Insights to help with your project workflow. Please sign in and approve the requested permissions to activate the integration.",
+          "body": "Please approve the requested permissions to activate the Pipeline Insights integration.",
           "link": "https://login.microsoftonline.com/consent"
         },
         "options": [
-          "Accept only the read permissions and decline the write permission, since this limits what the app can change",
-          "Accept, then review the app's permissions after a week and remove it if it is not useful",
-          "Accept, because the consent screen is on the real Microsoft page and the publisher is verified",
-          "Decline, and ask IT security to review the app before anyone approves it, since the permissions are broad and the recommendation came by email"
+          "Approve read-only permissions to reduce the application's access",
+          "Approve the application and review its permissions after one week",
+          "Approve the application because the publisher has been verified",
+          "Decline the request and ask IT security to review the permissions"
         ],
         "correct": 3,
-        "explanation": "Consent phishing can use real Microsoft screens, and a verified badge does not make broad access safe. Access to files and mail should be reviewed by IT security first. Partial approval or a later review still gives the app access in the meantime."
+        "explanation": "OAuth consent phishing can abuse genuine Microsoft consent screens. Broad permissions should be reviewed by IT security."
       },
       {
         "category": "SPOT THE GENUINE EMAIL",
         "title": "Question 9: Identify the Legitimate Google Drive Email",
-        "scenario": "Google Drive sends file-share notices from google.com. Which of these two emails, received at your work address, is legitimate?",
+        "scenario": "Two Google Drive sharing notifications arrive in your work mailbox. Which email uses Google's genuine domain?",
         "comparison": true,
         "emails": [
           {
@@ -678,7 +742,7 @@
             "sender_email": "drive-shares-noreply@google.com",
             "to": "you@fujisilvertech.com",
             "subject": "Production_Plan_Q4 was shared with you",
-            "body": "Hi,\nA teammate shared a file with you: Production_Plan_Q4.\nGoogle Drive",
+            "body": "Hi,\nA teammate shared Production_Plan_Q4 with you.\nGoogle Drive",
             "link": "https://drive.google.com/file/d/1Ab9xT/view"
           },
           {
@@ -687,40 +751,40 @@
             "sender_email": "drive-shares-noreply@goog1e.com",
             "to": "you@fujisilvertech.com",
             "subject": "Production_Plan_Q4 was shared with you",
-            "body": "Hi,\nA teamate shared a file with you: Production_Plan_Q4.\nGoogle Drive",
+            "body": "Hi,\nA teamate shared Production_Plan_Q4 with you.\nGoogle Drive",
             "link": "https://drive.goog1e.com/file/d/1Ab9xT/view"
           }
         ],
         "options": [
           "Email 1 only",
           "Email 2 only",
-          "Both emails are legitimate",
-          "Neither email is legitimate"
+          "Both emails",
+          "Neither email"
         ],
         "correct": 0,
-        "explanation": "Email 2 uses goog1e.com, where the letter l has been replaced with the number 1, in both the sender address and the link. It also misspells teammate. Email 1 comes from and links to google.com."
+        "explanation": "Email 2 uses goog1e.com, replacing the letter l with the number 1."
       },
       {
         "category": "PAYMENT FRAUD",
         "title": "Question 10: Supplier Bank Detail Fraud",
-        "scenario": "A supplier emails new bank details to your accounts team's mailbox, from the same address as always. You call the phone number printed on the invoice and someone confirms the change. The new account is at a different bank, and the invoice is the one that carried the new number. What is the best action?",
+        "scenario": "A supplier emails updated bank details from their usual address. You call the number printed on the new invoice and someone confirms the change. What should you do?",
         "email": {
           "label": "Message under review",
           "sender": "Supplier Accounts",
           "sender_email": "accounts@supplier.example",
           "to": "accounts@fujisilvertech.com",
           "subject": "Updated bank details for upcoming payment",
-          "body": "Hello,\nPlease update our bank details for all future payments. Our account has changed due to an internal banking update. The new details are included in the attached invoice.\nRegards,\nSupplier Accounts Team",
+          "body": "Hello,\nPlease update our bank details for future payments. The new information is included in the attached invoice.\nSupplier Accounts",
           "link": "Attachment: Updated_Invoice.pdf"
         },
         "options": [
-          "Update the details after your manager approves them by email",
-          "Hold the change and verify using a phone number from your supplier records or an earlier contract, not from the invoice or the email",
-          "Update the details, since a phone call confirmed the change",
-          "Update the details but send a small test payment first and check that it arrives"
+          "Update the bank details after receiving manager approval by email",
+          "Verify the change using a contact number from existing supplier records",
+          "Update the bank details because the invoice phone number confirmed it",
+          "Send a small test payment before updating the supplier's bank details"
         ],
         "correct": 1,
-        "explanation": "The number on the invoice came from the same email the attacker may control, so the call proves nothing. Verify with a number from your own records or an earlier contract. A manager's email approval and a test payment do not check who is behind the request."
+        "explanation": "The invoice may contain an attacker-controlled phone number. Verify bank changes using independently maintained supplier records."
       }
     ]
   }
